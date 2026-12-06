@@ -1,0 +1,23 @@
+# Compiled Java / Maven output
+target/
+**/target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Environment & local overrides
+.env
+.env.*
+*.local
+**/application-local.properties
+**/application-secret.properties
+
+# OS files
+.DS_Store
+Thumbs.db
