@@ -2,7 +2,6 @@ package com.cicd.demo.ci_cd.Controller;
 
 import com.cicd.demo.ci_cd.Exception.StudentException;
 import com.cicd.demo.ci_cd.enitity.Student;
-import com.cicd.demo.ci_cd.repo.HostelClient;
 import com.cicd.demo.ci_cd.repo.StudentImpl;
 import com.cicd.demo.ci_cd.repo.StudentRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
@@ -25,9 +23,6 @@ public class StudentController {
     @Autowired
     private StudentRepo studentRepo;
 
-    @Autowired
-    private HostelClient hostelClient;
-
 
 //    API for saving data for student
     @PostMapping
@@ -36,22 +31,22 @@ public class StudentController {
         return student1;
     }
 
-//    API for get list of all students including hostel details, from a call to other service
+//    API for get list of all students including hostel details synced asynchronously via Kafka
     @GetMapping
     public List<Student> getAllStudents(){
         List<Student> allStudents = studentImpl.getAllStudents();
         List<Student> totalstudents=allStudents.stream().map(student ->{
-            student.setHostels(hostelClient.getHostelsByStudID(student.getId()));
+            student.setHostels(studentImpl.getHostelsForStudent(student.getId()));
             return student;
         }).collect(Collectors.toList());
          return totalstudents;
     }
 
-    //    API for get a single student detail including hostel details, from a call to other service
+    //    API for get a single student detail including hostel details synced asynchronously via Kafka
     @GetMapping("/{studId}")
     public Student getStudentById(@PathVariable  int studId){
         Student studentById = studentImpl.getStudentById(studId);
-        studentById.setHostels(hostelClient.getHostelsByStudID(studentById.getId()));
+        studentById.setHostels(studentImpl.getHostelsForStudent(studentById.getId()));
         return studentById;
     }
 

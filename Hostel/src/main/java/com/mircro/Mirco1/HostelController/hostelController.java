@@ -41,4 +41,14 @@ public class hostelController {
         return hostelService.gethostelByStudentId(id);
     }
 
+    @PutMapping("/{id}")
+    public Hostel updateHostel(@PathVariable int id, @RequestBody Hostel hostel){
+        return hostelService.updateHostel(id, hostel);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteHostel(@PathVariable int id){
+        return hostelService.deleteHostel(id);
+    }
+
 }
